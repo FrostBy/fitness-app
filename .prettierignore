@@ -1,0 +1,6 @@
+node_modules
+dist
+build
+pnpm-lock.yaml
+exercises-dataset-main
+apps/api/static

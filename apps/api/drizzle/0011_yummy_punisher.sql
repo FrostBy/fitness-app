@@ -1,0 +1,1 @@
+ALTER TABLE "trainer_client" ADD COLUMN "pack_total" integer DEFAULT 0 NOT NULL;

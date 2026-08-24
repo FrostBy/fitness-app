@@ -1,0 +1,1 @@
+ALTER TABLE "trainer_settings" ADD COLUMN "spec" text;

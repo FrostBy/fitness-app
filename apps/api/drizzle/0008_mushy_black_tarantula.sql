@@ -1,0 +1,1 @@
+ALTER TABLE "booking" ADD COLUMN "one_off" boolean DEFAULT false NOT NULL;

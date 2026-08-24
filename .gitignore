@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Builds
+dist/
+dev-dist/
+build/
+*.tsbuildinfo
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Exercise dataset (non-commercial license, dev seed source only)
+exercises-dataset-main/
+
+# Static media served by the API (copied from dataset by seed script)
+apps/api/static/
+
+# Logs & misc
+logs/
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/

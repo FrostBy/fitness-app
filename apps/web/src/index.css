@@ -1,0 +1,181 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/* AquaFit "Voda" design tokens (extracted from the design prototype) */
+:root {
+  --bg: #f4f6f8;
+  --surf: #ffffff;
+  --surf2: #eef2f5;
+  --line: #e2e7ec;
+  --text: #16222c;
+  --sub: #5e6d7a;
+  --acc: #0f85b8;
+  --accink: #ffffff;
+  --tint: #e3f2f9;
+  --tinttx: #0f85b8;
+  --ok: #23a26d;
+  --oktint: #e2f4ec;
+  --warn: #c98a1c;
+  --warntint: #faf0dc;
+  --bad: #d95c49;
+  --badtint: #fbe9e6;
+  --radius: 0.875rem;
+}
+
+/* Dark tokens, shared by the manual override and the system-dark fallback below. */
+:root[data-theme='dark'] {
+  --bg: #0b1219;
+  --surf: #131d26;
+  --surf2: #182531;
+  --line: rgba(255, 255, 255, 0.09);
+  --text: #e9f1f6;
+  --sub: rgba(233, 241, 246, 0.55);
+  --acc: #59d6ea;
+  --accink: #04262e;
+  --tint: rgba(89, 214, 234, 0.14);
+  --tinttx: #59d6ea;
+  --ok: #57d9a3;
+  --oktint: rgba(87, 217, 163, 0.14);
+  --warn: #e8c15c;
+  --warntint: rgba(232, 193, 92, 0.15);
+  --bad: #e87a6a;
+  --badtint: rgba(232, 122, 106, 0.14);
+}
+
+@media (prefers-color-scheme: dark) {
+  /* Follow the system unless the user forced light. */
+  :root:not([data-theme='light']) {
+    --bg: #0b1219;
+    --surf: #131d26;
+    --surf2: #182531;
+    --line: rgba(255, 255, 255, 0.09);
+    --text: #e9f1f6;
+    --sub: rgba(233, 241, 246, 0.55);
+    --acc: #59d6ea;
+    --accink: #04262e;
+    --tint: rgba(89, 214, 234, 0.14);
+    --tinttx: #59d6ea;
+    --ok: #57d9a3;
+    --oktint: rgba(87, 217, 163, 0.14);
+    --warn: #e8c15c;
+    --warntint: rgba(232, 193, 92, 0.15);
+    --bad: #e87a6a;
+    --badtint: rgba(232, 122, 106, 0.14);
+  }
+}
+
+@theme inline {
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* shadcn semantic mapping */
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-card: var(--surf);
+  --color-card-foreground: var(--text);
+  --color-popover: var(--surf);
+  --color-popover-foreground: var(--text);
+  --color-primary: var(--acc);
+  --color-primary-foreground: var(--accink);
+  --color-secondary: var(--surf2);
+  --color-secondary-foreground: var(--text);
+  --color-muted: var(--surf2);
+  --color-muted-foreground: var(--sub);
+  --color-accent: var(--tint);
+  --color-accent-foreground: var(--tinttx);
+  --color-destructive: var(--bad);
+  --color-destructive-foreground: #ffffff;
+  --color-border: var(--line);
+  --color-input: var(--line);
+  --color-ring: var(--acc);
+
+  /* Voda extras (usable as bg-ok, text-warn, bg-ok-tint, bg-surf-2 …) */
+  --color-surf-2: var(--surf2);
+  --color-ok: var(--ok);
+  --color-ok-tint: var(--oktint);
+  --color-warn: var(--warn);
+  --color-warn-tint: var(--warntint);
+  --color-bad: var(--bad);
+  --color-bad-tint: var(--badtint);
+  --color-tint: var(--tint);
+  --color-tint-tx: var(--tinttx);
+
+  --radius-sm: calc(var(--radius) - 5px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    font-family: var(--font-sans);
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  /* iOS Safari zooms on focus when inputs are below 16px */
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+/* Onboarding tour (driver.js): the library ships a light-only card that ignores
+   our theme. Restyle it as one of our surfaces, and keep it clear of the bottom
+   nav on phones. */
+.driver-popover.tour-popover {
+  background: var(--color-card);
+  color: var(--color-foreground);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.28);
+  max-width: min(21rem, calc(100vw - 2rem));
+  padding: 1rem;
+}
+.driver-popover.tour-popover .driver-popover-title {
+  font-size: 1rem;
+  font-weight: 800;
+}
+.driver-popover.tour-popover .driver-popover-description {
+  color: var(--color-muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+.driver-popover.tour-popover .driver-popover-arrow-side-top {
+  border-top-color: var(--color-card);
+}
+.driver-popover.tour-popover .driver-popover-arrow-side-bottom {
+  border-bottom-color: var(--color-card);
+}
+.driver-popover.tour-popover .driver-popover-arrow-side-left {
+  border-left-color: var(--color-card);
+}
+.driver-popover.tour-popover .driver-popover-arrow-side-right {
+  border-right-color: var(--color-card);
+}
+.driver-popover.tour-popover .driver-popover-footer {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.875rem;
+}
+.tour-btn {
+  /* 44px: the tap target the rest of the app sticks to. */
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-shadow: none;
+}
+.tour-btn-primary {
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  border: none;
+}
+.tour-btn-ghost {
+  background: transparent;
+  color: var(--color-muted-foreground);
+  border: 1px solid var(--color-border);
+}
